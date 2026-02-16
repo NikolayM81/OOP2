@@ -49,6 +49,30 @@ public class RadioTest {
 
         Assertions.assertEquals(expected, actual);
     }
+    @Test
+    public void notSetVolumeAboveMax() {
+        Radio radioStation = new Radio();
+
+        radioStation.setCurrentVolume(101);
+
+        int expected = 0;
+        int actual = radioStation.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void notSetVolumeUnderMin() {
+        Radio radioStation = new Radio();
+
+        radioStation.setCurrentVolume(-1);
+
+        int expected = 0;
+        int actual = radioStation.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
 
 
 
