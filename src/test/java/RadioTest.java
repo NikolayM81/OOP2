@@ -3,6 +3,17 @@ import org.junit.jupiter.api.Test;
 
 public class RadioTest {
     @Test
+    public void  testStation(){
+        Radio station = new Radio(30);
+        station.setCurrentRadioStation(20);
+        int expected = 20;
+        int actual = station.getCurrentRadioStation();
+        Assertions.assertEquals(expected, actual);
+
+    }
+
+
+    @Test
     public void setVolume0() {
         Radio radioStation = new Radio();
 
@@ -49,6 +60,7 @@ public class RadioTest {
 
         Assertions.assertEquals(expected, actual);
     }
+
     @Test
     public void notSetVolumeAboveMax() {
         Radio radioStation = new Radio();
@@ -72,8 +84,6 @@ public class RadioTest {
 
         Assertions.assertEquals(expected, actual);
     }
-
-
 
 
     @Test
